@@ -243,5 +243,5 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
 }
 
 /* Logo image in header and footer */
-.wordmark img.logo { height: 84px; width: auto; display: block; }
-.wordmark img.logo-foot { height: 110px; width: auto; display: block; }
+.site-header .wordmark img.logo { height: 84px; width: auto; max-width: 100%; display: block; }
+.site-footer .wordmark img.logo-foot { height: 110px; width: auto; max-width: 100%; display: block; }
