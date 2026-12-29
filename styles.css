@@ -186,7 +186,8 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
 .hours div { display: flex; justify-content: space-between; gap: 2rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line); max-width: 420px; }
 .hours dt { font-weight: 600; }
 .hours dd { margin: 0; color: var(--muted); }
-.map-cta { background: linear-gradient(135deg, #DCD3BC 0%, #CBC2A8 100%); min-height: 320px; display: grid; place-items: center; }
+.map-embed { position: relative; min-height: 320px; height: 100%; background: #DCD3BC; }
+.map-embed .map-open { position: absolute; left: 1rem; bottom: 1rem; background: var(--paper); padding: 0.5rem 0.7rem; font-size: 0.85rem; }
 
 /* Social icons */
 .social { display: flex; gap: 0.75rem; flex-wrap: wrap; margin: 1.25rem 0 0; padding: 0; list-style: none; }
