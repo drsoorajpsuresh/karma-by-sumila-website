@@ -241,3 +241,7 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
   .emb-steps li { flex-direction: column; }
   .emb-steps li span:last-child { text-align: left; }
 }
+
+/* Logo image in header and footer */
+.wordmark img.logo { height: 84px; width: auto; display: block; }
+.wordmark img.logo-foot { height: 110px; width: auto; display: block; }
