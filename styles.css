@@ -260,3 +260,53 @@ p { margin: 0 0 1rem; max-width: var(--measure); }
 .site-footer ul.social a { width: 40px; height: 40px; border-color: rgba(220,213,194,0.45); }
 .site-footer ul.social a:hover { border-color: var(--ivory); background: rgba(255,255,255,0.06); }
 .site-footer .legal { color: #B9B39F; }
+
+/* Product detail view, cart */
+.product .art { cursor: zoom-in; }
+.product .art:focus-visible { outline: 2px solid var(--maroon); outline-offset: 3px; }
+.cart-btn { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 0.45rem 0.2rem; white-space: nowrap; }
+.modal { width: min(980px, 94vw); max-height: 92vh; overflow: auto; border: 0; padding: clamp(1.25rem, 3vw, 2.25rem); background: #FBF7EE; color: var(--ink, #1F2823); border-radius: 4px; box-shadow: 0 20px 60px rgba(0,0,0,0.25); }
+.modal::backdrop { background: rgba(31, 40, 35, 0.6); }
+.modal-close { position: absolute; top: 0.6rem; right: 0.8rem; background: none; border: 0; font-size: 2rem; line-height: 1; cursor: pointer; color: inherit; }
+.pdp-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.5rem; }
+.pdp-gallery { display: grid; grid-template-columns: 74px 1fr; gap: 0.9rem; align-items: start; }
+.pdp-thumbs { display: flex; flex-direction: column; gap: 0.5rem; max-height: 70vh; overflow-y: auto; }
+.pdp-thumb { padding: 0; border: 1px solid #D9D0BA; background: none; cursor: pointer; }
+.pdp-thumb[aria-current="true"] { border-color: var(--ink, #1F2823); box-shadow: 0 0 0 1px var(--ink, #1F2823); }
+.pdp-thumb img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.pdp-main { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; background: #EFE8D8; }
+.pdp-title { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 0 0 0.4rem; }
+.pdp-meta { color: #5F6A62; margin: 0 0 0.9rem; }
+.pdp-price { font-size: 1.35rem; font-weight: 600; margin: 0 0 0.25rem; }
+.pdp-stock { font-size: 0.9rem; color: #3B6B4C; margin: 0 0 1.25rem; }
+.pdp-colour { margin: 0.9rem 0 0; font-size: 0.95rem; }
+.pdp-block { margin-top: 1.25rem; }
+.pdp-label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.6rem; }
+.pdp-block .sizes { margin-top: 0; }
+.qty { display: inline-flex; align-items: center; border: 1px solid var(--ink, #1F2823); }
+.qty button { width: 2.6rem; height: 2.6rem; border: 0; background: none; font: inherit; font-size: 1.1rem; cursor: pointer; }
+.qty span { min-width: 2.6rem; text-align: center; }
+.pdp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.5rem; }
+.pdp-actions .btn:disabled { background: #9B8F80; cursor: not-allowed; }
+.pdp-msg { min-height: 1.4em; margin: 0.9rem 0 0; color: #3B6B4C; font-size: 0.95rem; }
+.cart-modal { width: min(560px, 94vw); }
+.cart-heading { font-size: 1.6rem; margin: 0 0 1rem; }
+.cart-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.cart-row { display: grid; grid-template-columns: 64px 1fr auto; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #D9D0BA; align-items: start; }
+.cart-row img { width: 64px; aspect-ratio: 3 / 4; object-fit: cover; }
+.cart-name { font-weight: 600; margin: 0 0 0.2rem; }
+.cart-sub { margin: 0.15rem 0 0; font-size: 0.9rem; color: #5F6A62; }
+.cart-side { display: grid; gap: 0.5rem; justify-items: end; }
+.cart-line { margin: 0; font-weight: 600; }
+.cart-remove { background: none; border: 0; padding: 0; font: inherit; font-size: 0.85rem; text-decoration: underline; cursor: pointer; color: #5F6A62; }
+.cart-empty { padding: 1.5rem 0; color: #5F6A62; }
+.cart-foot { margin-top: 1.25rem; }
+.cart-total { display: flex; justify-content: space-between; font-size: 1.05rem; margin: 0 0 1rem; }
+.cart-foot .btn { width: 100%; }
+.cart-foot .btn:disabled { background: #9B8F80; cursor: not-allowed; }
+@media (max-width: 700px) {
+  .pdp-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+  .pdp-gallery { grid-template-columns: 1fr; }
+  .pdp-thumbs { flex-direction: row; overflow-x: auto; overflow-y: hidden; max-height: none; }
+  .pdp-thumb { flex: 0 0 64px; }
+}

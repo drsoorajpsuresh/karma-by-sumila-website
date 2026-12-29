@@ -31,6 +31,7 @@
       <a href="#lookbook">Lookbook</a>
       <a href="#visit">Visit us</a>
       <a href="#visit">Contact</a>
+      <button class="cart-btn" id="cart-open" type="button">Cart (<span id="cart-count">0</span>)</button>
       <a class="cta-small" href="#visit">Book a fitting</a>
     </nav>
   </div>
@@ -780,6 +781,21 @@
   </div>
 </footer>
 
+<dialog id="pdp" class="modal" aria-label="Product details">
+  <button class="modal-close" type="button" data-close aria-label="Close">&times;</button>
+  <div id="pdp-body"></div>
+</dialog>
+<dialog id="cart" class="modal cart-modal" aria-label="Your cart">
+  <button class="modal-close" type="button" data-close aria-label="Close">&times;</button>
+  <h2 class="cart-heading">Your cart</h2>
+  <ul id="cart-list" class="cart-list"></ul>
+  <div class="cart-foot">
+    <p class="cart-total"><span>Subtotal</span><strong id="cart-total">₹0</strong></p>
+    <button class="btn" id="cart-checkout" type="button" disabled>Send order on WhatsApp</button>
+    <p class="pincode" id="cart-msg">Payment and delivery are confirmed by the studio after you send your order.</p>
+  </div>
+</dialog>
 <script src="script.js"></script>
+<script src="pdp.js"></script>
 </body>
 </html>
