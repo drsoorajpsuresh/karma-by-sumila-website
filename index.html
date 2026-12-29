@@ -278,6 +278,10 @@
     .footer-grid { grid-template-columns: 1fr; }
   }
 img[src^="/_blob/"]{display:none!important}
+  /* Bag strip under the header: updates live when a visitor adds a product */
+  .bag-strip { display: flex; justify-content: flex-end; align-items: center; gap: 1rem; padding: 0.45rem 1.25rem; background: #27352E; color: var(--ivory); font-size: 0.9rem; }
+  .bag-strip-btn { background: none; border: 1px solid #C9B07A; color: var(--ivory); padding: 0.3rem 0.85rem; border-radius: 2px; font: inherit; font-size: 0.88rem; cursor: pointer; }
+  .bag-strip-btn:hover { background: rgba(255,255,255,0.08); }
   .soon-photo { display: grid; place-items: center; min-height: 260px; background: var(--paper); border: 1px dashed var(--line); color: var(--muted); font-size: 0.9rem; padding: 1rem; text-align: center; }
 
 /* Product view dialog (Kasavu saree) */
@@ -374,6 +378,10 @@ img[src^="/_blob/"]{display:none!important}
       <a href="#visit">Visit us</a>
       <a class="cta-small" href="#visit">Book a fitting</a>
     </nav>
+  </div>
+  <div class="bag-strip" aria-live="polite">
+    <span id="bag-strip-text">Your bag is empty</span>
+    <button class="bag-strip-btn" type="button" id="bag-strip-open">View bag</button>
   </div>
   <div class="selvedge on-dark" aria-hidden="true"></div>
 </header>
@@ -1367,7 +1375,9 @@ img[src^="/_blob/"]{display:none!important}
           box.appendChild(row);
         });
       }
-      $("cart-subtotal").textContent = money(bag.reduce((s, l) => s + l.qty * PRODUCT.price, 0));
+      const subtotal = bag.reduce((s, l) => s + l.qty * PRODUCT.price, 0);
+      $("cart-subtotal").textContent = money(subtotal);
+      $("bag-strip-text").textContent = count ? count + (count === 1 ? " item" : " items") + " in your bag \u00B7 " + money(subtotal) : "Your bag is empty";
       $("cart-checkout").disabled = bag.length === 0;
     }
 
@@ -1382,6 +1392,7 @@ img[src^="/_blob/"]{display:none!important}
       drawer.setAttribute("aria-hidden", "true");
       if ($("cart-toggle")) $("cart-toggle").setAttribute("aria-expanded", "false");
     }
+    $("bag-strip-open").addEventListener("click", openBag);
     $("cart-close").addEventListener("click", closeBag);
     overlay.addEventListener("click", closeBag);
     document.addEventListener("keydown", e => { if (e.key === "Escape" && drawer.classList.contains("open")) closeBag(); });
