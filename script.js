@@ -33,7 +33,9 @@ function applyShop() {
     const p = Number(c.dataset.price);
     if (price && (p === 0 || p < lo || p > hi)) return false;
     if (stockOnly && c.dataset.stock === 'out') return false;
-    if (state.colours.size && ![...state.colours].some(col => c.dataset.colours.split(',').includes(col))) return false;
+    // Match on the piece's main colour (first listed). Accent colours such as gold
+    // trim do not pull a piece into other colour results.
+    if (state.colours.size && !state.colours.has(c.dataset.colours.split(',')[0])) return false;
     return true;
   });
 
