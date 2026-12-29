@@ -51,7 +51,7 @@ a { color: inherit; }
 .wordmark { font-family: var(--serif); font-size: 1.6rem; font-weight: 500; text-decoration: none; letter-spacing: 0.01em; font-variation-settings: "opsz" 72; }
 .wordmark.foot { font-size: 1.35rem; color: var(--ivory); display: inline-block; }
 .nav { display: flex; gap: 1.75rem; align-items: center; }
-.nav a { text-decoration: none; font-size: 0.95rem; opacity: 0.92; }
+.nav a { text-decoration: none; font-size: 0.95rem; opacity: 0.92; white-space: nowrap; }
 .nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 5px; }
 .nav .cta-small { border: 1px solid #C9B07A; padding: 0.45rem 0.95rem; border-radius: 2px; }
 .menu-toggle { display: none; background: none; border: 1px solid #C9B07A; color: var(--ivory); padding: 0.4rem 0.7rem; font: inherit; border-radius: 2px; cursor: pointer; }
